@@ -1,0 +1,72 @@
+/*
+  Design tokens. Every color, font and spacing value lives here.
+  Components must use these variables and never raw hex.
+  Dark only for now; a separate light palette is a known omission.
+*/
+:root {
+  color-scheme: dark;
+
+  /* Palette: dark teal-black stage */
+  --color-bg: #061314;
+  --color-bg-raised: #0a1c1d;
+  --color-surface: rgb(14 38 40 / 0.55);
+  --color-surface-hover: rgb(18 48 50 / 0.7);
+  --color-border: rgb(160 220 214 / 0.14);
+  --color-border-strong: rgb(160 220 214 / 0.28);
+  --color-grid-line: rgb(160 220 214 / 0.045);
+
+  --color-text: #e8f3f1;
+  --color-text-muted: #9bb6b3;
+  --color-text-faint: #7f9c99;
+
+  /* One accent. */
+  --color-accent: #4fd1c5;
+  --color-accent-ink: #04201d;
+  --color-accent-soft: rgb(79 209 197 / 0.12);
+  --color-accent-glow: rgb(79 209 197 / 0.32);
+
+  /* Status meaning only ("available"). Never used as decoration. */
+  --color-status: #7ee787;
+
+  --color-focus: var(--color-accent);
+
+  /* Typefaces: two plus one mono. Instrument Serif italic is the accent face. */
+  --font-display: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-accent: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* Type scale. Body 17px, nothing under 12px. */
+  --text-label: 0.8125rem; /* 13px */
+  --text-small: 0.9375rem; /* 15px */
+  --text-body: 1.0625rem; /* 17px */
+  --text-lead: clamp(1.125rem, 1.4vw + 0.8rem, 1.375rem);
+  --text-h3: 1.375rem;
+  --text-h2: clamp(2rem, 4.2vw + 0.6rem, 3.5rem);
+  --text-h1: clamp(2.75rem, 8vw + 0.5rem, 6.25rem);
+  --leading-body: 1.6;
+  --leading-tight: 1.05;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+
+  --content-max: 68rem;
+  --gutter: clamp(1.25rem, 5vw, 2.5rem);
+  --rail-width: 4.5rem;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+}
