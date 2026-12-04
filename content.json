@@ -1,0 +1,67 @@
+{
+  "tier": "SHOWCASE",
+  "name": "Muhammad Habib Ashfaq",
+  "shortName": "Habib Ashfaq",
+  "city": "Islamabad, Pakistan",
+  "pitch": "I build games in C++, a neural network from scratch, and simple websites that load fast and do their job.",
+  "status": "Open to freelance work",
+  "education": "BS Software Engineering, FAST-NUCES Islamabad",
+  "contact": {
+    "email": "",
+    "whatsapp": "",
+    "github": "https://github.com/i253025",
+    "linkedin": "https://www.linkedin.com/in/habib-kahlon-1526243a5/"
+  },
+  "projects": [
+    {
+      "title": "Snow Bros",
+      "when": "Spring 2026",
+      "tags": ["C++", "SFML", "Team of 2"],
+      "summary": "A multi-level 2D game with a splash screen, login, main menu, shop, gem collection, leaderboard, pause menu, settings and animated transitions.",
+      "fact": "Save and load, power-up timers, bonus levels, audio. Built with a partner in about 3 weeks."
+    },
+    {
+      "title": "Gaming Hub",
+      "when": "Spring 2026",
+      "tags": ["C++", "SFML", "OOP"],
+      "summary": "One menu, several games. Each game is its own class with the same interface, so a new game plugs into the hub and the shared leaderboard without changing the rest.",
+      "fact": "Scores persist between sessions. Player vs Player mode. No crashes on bad input."
+    },
+    {
+      "title": "Multilayer Perceptron",
+      "when": "Spring 2026",
+      "tags": ["Python", "NumPy", "Machine learning"],
+      "summary": "A neural network written from scratch, with the forward pass, backpropagation and gradient descent worked out by hand. Trained on MNIST handwritten digits.",
+      "fact": "About 95% accuracy. Written report on loss functions and vanishing gradients."
+    },
+    {
+      "title": "Logical Reasoning System",
+      "when": "Fall 2025",
+      "tags": ["C++", "Parsing", "Stacks"],
+      "summary": "A terminal logic engine with its own tokenizer, an infix-to-postfix converter and an evaluator for logic expressions.",
+      "fact": "Truth tables, equivalence checks and counterexamples for invalid arguments."
+    }
+  ],
+  "earlier": [
+    { "title": "Battleship", "summary": "A terminal game in C++ against the computer, built in my first semester." },
+    { "title": "Responsive website", "summary": "Designed in Figma, then built in HTML, CSS and JavaScript." }
+  ],
+  "skills": {
+    "Languages": ["C++ (strongest)", "Python", "JavaScript (learning)", "HTML", "CSS"],
+    "Tools": ["Git and GitHub", "VS Code", "Visual Studio", "Linux", "Figma"],
+    "Foundations": ["Object-oriented design", "Data structures", "Algorithms", "File handling", "Neural networks"]
+  },
+  "offer": {
+    "heading": "Websites for small businesses",
+    "intro": [
+      "Many local businesses are only on Facebook and Instagram. A simple website gives customers one place to see what you offer and one button to message you.",
+      "I build clear, fast sites that work on a phone. You tell me what the business does, and I take it from there."
+    ],
+    "checks": [
+      "A page that shows your services, your areas and your photos",
+      "A WhatsApp button and a contact form",
+      "Your location on a map",
+      "Set up on your own domain, so you own it"
+    ]
+  }
+}
