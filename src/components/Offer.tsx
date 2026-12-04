@@ -28,20 +28,22 @@ export function Offer() {
 
   return (
     <section id="offer" className="section" aria-labelledby="offer-title">
-      <header className="section__header" data-reveal>
-        <p className="label section__num">04</p>
-        <h2 id="offer-title" className="section__title">
+      <header className="section__header">
+        <p className="label section__num" data-reveal="subtitle">
+          04
+        </p>
+        <h2 id="offer-title" className="section__title" data-reveal="heading">
           <AccentText text={offer.heading} accent={ui.headings.offer.accent} />
         </h2>
       </header>
 
       <div className="offer">
-        <div className="offer__intro" data-reveal>
+        <div className="offer__intro" data-reveal="subtitle">
           {offer.intro.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
-        <ul className="card check-list" data-reveal>
+        <ul className="card check-list" data-reveal="card">
           {offer.checks.map((check) => (
             <li key={check}>
               <CheckIcon />
