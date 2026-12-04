@@ -6,7 +6,7 @@ export function Skills() {
 
   return (
     <section id="skills" className="section" aria-labelledby="skills-title">
-      <header className="section__header">
+      <header className="section__header" data-reveal>
         <p className="label section__num">03</p>
         <h2 id="skills-title" className="section__title">
           <AccentText
@@ -18,7 +18,7 @@ export function Skills() {
 
       <div className="skill-grid">
         {Object.entries(skills).map(([group, items]) => (
-          <div key={group} className="card skill-group">
+          <div key={group} className="card skill-group" data-reveal>
             <h3 className="label skill-group__title">{group}</h3>
             <ul className="skill-group__list">
               {items.map((item) => (

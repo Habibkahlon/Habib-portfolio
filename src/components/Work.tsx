@@ -6,7 +6,7 @@ export function Work() {
 
   return (
     <section id="work" className="section" aria-labelledby="work-title">
-      <header className="section__header">
+      <header className="section__header" data-reveal>
         <p className="label section__num">02</p>
         <h2 id="work-title" className="section__title">
           <AccentText
@@ -19,7 +19,7 @@ export function Work() {
       <ul className="project-grid">
         {projects.map((project) => (
           <li key={project.title}>
-            <article className="card project">
+            <article className="card project" data-reveal>
               <div className="project__top">
                 <p className="label">{project.when}</p>
                 <ul className="tag-list" aria-label="Technologies">
@@ -38,7 +38,7 @@ export function Work() {
         ))}
       </ul>
 
-      <div className="earlier">
+      <div className="earlier" data-reveal>
         <h3 className="earlier__title">{ui.headings.earlier.text}</h3>
         <ul className="earlier__list">
           {earlier.map((item) => (

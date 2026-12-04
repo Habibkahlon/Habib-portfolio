@@ -10,7 +10,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="section" aria-labelledby="contact-title">
-      <header className="section__header">
+      <header className="section__header" data-reveal>
         <p className="label section__num">05</p>
         <h2 id="contact-title" className="section__title">
           <AccentText
@@ -20,9 +20,9 @@ export function Contact() {
         </h2>
       </header>
 
-      <p className="contact__intro">{ui.contact.intro}</p>
+      <p className="contact__intro" data-reveal>{ui.contact.intro}</p>
 
-      <ul className="button-row">
+      <ul className="button-row" data-reveal>
         {links.map((link, i) => (
           <li key={link.key}>
             <a
