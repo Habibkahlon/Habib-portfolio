@@ -6,6 +6,7 @@ import { SideIndex } from './components/SideIndex'
 import { Skills } from './components/Skills'
 import { Work } from './components/Work'
 import { initReveals } from './motion/reveals'
+import { ThreeLayer } from './three/ThreeLayer'
 
 function App() {
   useEffect(() => {
@@ -27,6 +28,7 @@ function App() {
         Skip to content
       </a>
       <SideIndex />
+      <ThreeLayer />
       <main id="main" className="page">
         <Intro />
         <Work />

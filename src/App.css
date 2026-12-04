@@ -246,13 +246,20 @@
 /* ---------- 01 Intro ---------- */
 
 .intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  align-content: center;
+  gap: var(--space-4);
+  min-height: calc(100svh - var(--nav-height));
+  padding-block: var(--space-6);
+}
+
+.intro__copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
   gap: var(--space-5);
-  min-height: calc(100svh - var(--nav-height));
-  padding-block: var(--space-6);
 }
 
 .status-pill {
@@ -482,6 +489,94 @@
   text-transform: none;
 }
 
+/* ---------- 3D object: anchors, poster, canvas ---------- */
+
+.page {
+  position: relative;
+  z-index: 1; /* the canvas sits behind the content */
+}
+
+/* An empty box the 3D object is placed over. Holds the static poster. */
+.stage {
+  aspect-ratio: 1;
+  transition: opacity 500ms var(--ease-out);
+}
+
+.stage--hero {
+  width: 8rem;
+}
+
+.stage--contact {
+  width: 7rem;
+}
+
+.poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.poster__face {
+  fill: var(--color-accent);
+  fill-opacity: 0;
+  stroke: var(--color-accent);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.poster--wireframe .poster__face--back {
+  stroke-opacity: 0.28;
+}
+
+.poster--solid .poster__face {
+  stroke-opacity: 0.85;
+}
+
+.poster--solid .poster__face--back {
+  display: none;
+}
+
+/* Once the 3D object is on screen, the posters step aside. */
+html[data-three='on'] .stage {
+  opacity: 0;
+}
+
+.stage-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  transition: opacity 600ms var(--ease-out);
+}
+
+.stage-canvas[data-ready='true'] {
+  opacity: 1;
+}
+
+.stage-canvas > div,
+.stage-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Work: on phones and tablets there is no stage column. */
+.work-layout__stage {
+  display: none;
+}
+
+.contact-layout {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+  justify-items: start;
+}
+
 /* ---------- Breakpoints ---------- */
 
 @media (min-width: 768px) {
@@ -502,6 +597,18 @@
     align-items: baseline;
     gap: var(--space-5);
   }
+
+  .stage--contact {
+    width: 9rem;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr auto;
+  }
+
+  .contact-layout .stage {
+    justify-self: end;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -513,5 +620,46 @@
     grid-template-columns: 1fr 1fr;
     gap: var(--space-8);
     align-items: start;
+  }
+
+  /* Hero: copy on the left, the object on the right. */
+  .intro {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+    column-gap: var(--space-7);
+  }
+
+  .intro__copy {
+    order: 1;
+  }
+
+  .stage--hero {
+    order: 2;
+    width: min(100%, 26rem);
+    justify-self: center;
+  }
+
+  /* Work: the stage column stays in view while the cards scroll past, then
+     releases with the section (plain CSS sticky, no scroll hijacking). */
+  .work-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .work-layout__stage {
+    display: block;
+    position: sticky;
+    top: calc(50vh - 13rem);
+  }
+
+  .stage--work {
+    width: min(100%, 26rem);
+    margin-inline: auto;
+  }
+
+  .work-layout .project-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

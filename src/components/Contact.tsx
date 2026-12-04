@@ -1,5 +1,6 @@
 import { content, getContactLinks } from '../content'
 import { AccentText } from './AccentText'
+import { Stage } from './Stage'
 
 const currentYear = new Date().getFullYear()
 
@@ -20,23 +21,32 @@ export function Contact() {
         </h2>
       </header>
 
-      <p className="contact__intro" data-reveal>{ui.contact.intro}</p>
+      <div className="contact-layout">
+        <div className="contact-layout__copy">
+          <p className="contact__intro" data-reveal>
+            {ui.contact.intro}
+          </p>
 
-      <ul className="button-row" data-reveal>
-        {links.map((link, i) => (
-          <li key={link.key}>
-            <a
-              className={`button ${i === 0 ? 'button--primary' : 'button--secondary'}`}
-              href={link.href}
-              {...(link.external
-                ? { target: '_blank', rel: 'noopener noreferrer' }
-                : {})}
-            >
-              {link.label}
-            </a>
-          </li>
-        ))}
-      </ul>
+          <ul className="button-row" data-reveal>
+            {links.map((link, i) => (
+              <li key={link.key}>
+                <a
+                  className={`button ${i === 0 ? 'button--primary' : 'button--secondary'}`}
+                  href={link.href}
+                  {...(link.external
+                    ? { target: '_blank', rel: 'noopener noreferrer' }
+                    : {})}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* The small version of the 3D object settles here at the end. */}
+        <Stage name="contact" variant="solid" />
+      </div>
 
       <footer className="footer">
         <p className="label">
