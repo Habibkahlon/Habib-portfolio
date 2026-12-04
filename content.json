@@ -1,5 +1,36 @@
 {
   "tier": "SHOWCASE",
+  "site": {
+    "url": "",
+    "title": "Muhammad Habib Ashfaq | Software engineering student in Islamabad",
+    "description": "Portfolio of Muhammad Habib Ashfaq: C++ games, a neural network from scratch, and simple fast websites for small businesses. Open to freelance work."
+  },
+  "ui": {
+    "nav": [
+      { "id": "intro", "label": "Intro" },
+      { "id": "work", "label": "Work" },
+      { "id": "skills", "label": "Skills" },
+      { "id": "offer", "label": "Websites" },
+      { "id": "contact", "label": "Contact" }
+    ],
+    "intro": {
+      "greeting": "Hi, I'm",
+      "seeWork": "See my work",
+      "github": "GitHub",
+      "whatsapp": "WhatsApp me",
+      "email": "Email me"
+    },
+    "headings": {
+      "work": { "text": "Selected work", "accent": "work" },
+      "earlier": { "text": "Earlier work", "accent": "" },
+      "skills": { "text": "What I work with", "accent": "work with" },
+      "offer": { "accent": "small businesses" },
+      "contact": { "text": "Get in touch", "accent": "touch" }
+    },
+    "contact": {
+      "intro": "Find my code on GitHub, or send me a message on LinkedIn."
+    }
+  },
   "name": "Muhammad Habib Ashfaq",
   "shortName": "Habib Ashfaq",
   "city": "Islamabad, Pakistan",
