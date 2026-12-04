@@ -11,6 +11,8 @@ export interface Project {
   tags: string[]
   summary: string
   fact: string
+  /** Optional repository URL. The "View on GitHub" link shows only when set. */
+  link?: string
 }
 
 export interface EarlierItem {
@@ -30,6 +32,7 @@ export interface Content {
       whatsapp: string
       email: string
     }
+    projectLink: string
     headings: {
       work: Heading
       earlier: Heading

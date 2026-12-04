@@ -372,6 +372,28 @@
   border-left: 2px solid var(--color-accent);
 }
 
+.project__link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 160ms var(--ease-out);
+}
+
+.project__link [aria-hidden='true'] {
+  margin-left: 0.4em;
+}
+
+.project__link:hover {
+  text-decoration-color: currentColor;
+}
+
 .earlier {
   margin-top: var(--space-8);
 }

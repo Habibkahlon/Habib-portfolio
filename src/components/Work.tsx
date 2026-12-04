@@ -35,6 +35,18 @@ export function Work() {
               <h3 className="project__title">{project.title}</h3>
               <p className="project__summary">{project.summary}</p>
               <p className="project__fact">{project.fact}</p>
+              {project.link?.trim() && (
+                <a
+                  className="project__link"
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {ui.projectLink}
+                  <span className="sr-only">: {project.title} (opens in a new tab)</span>
+                  <span aria-hidden="true"> ↗</span>
+                </a>
+              )}
             </article>
           </li>
         ))}

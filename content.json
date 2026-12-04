@@ -20,6 +20,7 @@
       "whatsapp": "WhatsApp me",
       "email": "Email me"
     },
+    "projectLink": "View on GitHub",
     "headings": {
       "work": { "text": "Selected work", "accent": "work" },
       "earlier": { "text": "Earlier work", "accent": "" },
@@ -49,7 +50,8 @@
       "when": "Spring 2026",
       "tags": ["C++", "SFML", "Team of 2"],
       "summary": "A multi-level 2D game with a splash screen, login, main menu, shop, gem collection, leaderboard, pause menu, settings and animated transitions.",
-      "fact": "Save and load, power-up timers, bonus levels, audio. Built with a partner in about 3 weeks."
+      "fact": "Save and load, power-up timers, bonus levels, audio. Built with a partner in about 3 weeks.",
+      "link": "https://github.com/Habibkahlon/SnowBros"
     },
     {
       "title": "Gaming Hub",
