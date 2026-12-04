@@ -6,8 +6,15 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: var(--space-6);
+  /* Anchor links land below the fixed top bar on phones. */
+  scroll-padding-top: calc(var(--nav-height) + var(--space-4));
   -webkit-text-size-adjust: 100%;
+}
+
+@media (min-width: 900px) {
+  html {
+    scroll-padding-top: var(--space-6);
+  }
 }
 
 body {
