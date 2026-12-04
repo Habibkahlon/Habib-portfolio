@@ -610,6 +610,11 @@ html[data-mark='on'] .name-mark .accent-word {
   color: transparent;
 }
 
+#contact {
+  /* The floating mark's canvas bleeds past the column; never widen the page. */
+  overflow-x: clip;
+}
+
 .contact-layout {
   display: grid;
   gap: var(--space-6);
