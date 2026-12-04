@@ -249,9 +249,9 @@ export default function HeroScene({ slot, onStatus, force }: HeroSceneProps) {
     <Canvas
       flat
       frameloop="demand"
-      dpr={[1, 1.5]}
+      dpr={shared.fine ? [1, 1.5] : [1, 1.25]}
       camera={{ fov: FOV, position: [0, 0, 1000] }}
-      gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }}
+      gl={{ antialias: shared.fine, alpha: true, powerPreference: 'low-power' }}
       onCreated={({ gl }) => {
         gl.domElement.addEventListener('webglcontextlost', (event) => {
           event.preventDefault()
@@ -261,9 +261,6 @@ export default function HeroScene({ slot, onStatus, force }: HeroSceneProps) {
     >
       <CameraRig />
       <Controller shared={shared} />
-      <ambientLight intensity={0.6} />
-      <directionalLight position={[300, 400, 500]} intensity={2.2} />
-      <directionalLight position={[-400, -200, -300]} intensity={0.5} />
       {ready && (
         <>
           <Shapes

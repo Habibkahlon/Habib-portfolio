@@ -111,15 +111,9 @@ function Shape({ config, index, width, height, pointer, accent }: ShapeProps) {
       </lineSegments>
       {glass && (
         <mesh geometry={geometry}>
-          <meshStandardMaterial
-            color={accent}
-            transparent
-            opacity={0.16}
-            roughness={0.25}
-            metalness={0.1}
-            flatShading
-            depthWrite={false}
-          />
+          {/* Basic (unlit) material: one fewer big shader to compile, and
+              cheaper every frame. The translucent fill reads as glass. */}
+          <meshBasicMaterial color={accent} transparent opacity={0.13} depthWrite={false} />
         </mesh>
       )}
     </group>
