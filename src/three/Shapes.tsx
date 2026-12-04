@@ -49,7 +49,7 @@ const PHONE_SHAPES: ShapeConfig[] = [
   { kind: 'ico', fx: 0.86, fy: 0.12, z: -150, size: 54, style: 'wire', speed: 0.22 },
   { kind: 'octa', fx: 0.94, fy: 0.26, z: 120, size: 34, style: 'glass', speed: 0.3 },
   { kind: 'tetra', fx: 0.16, fy: 0.92, z: -150, size: 46, style: 'glass', speed: 0.26 },
-  { kind: 'torus', fx: 0.76, fy: 0.93, z: -200, size: 52, style: 'wire', speed: 0.18 },
+  { kind: 'torus', fx: 0.84, fy: 0.965, z: -200, size: 36, style: 'wire', speed: 0.18 },
 ]
 
 function makeGeometry(kind: Kind): BufferGeometry {

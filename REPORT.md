@@ -54,14 +54,14 @@ reduced motion, 55 % minimum opacity, no scroll-jacking.
 
 ## Known issues and omissions
 
+(The 375 px torus overlap and the CameraRig lint warning listed in the first draft are fixed; lint is clean.)
+
 - **Light palette not built** (your decision: dark only for now).
 - TBT is borderline in the default lab run and poor if the 3D is included (see caveat).
 - The 3D chunk is 288 KB gzip because R3F brings in all of three. A leaner build with
   vanilla three + troika would be smaller; not done.
 - Tested on software WebGL only. No real phone was tested, so the weak-device heuristic
   and frame-time guard are unproven on hardware.
-- On a 375 px phone the lower wireframe torus can overlap the last line of the meta text.
-- `npm run lint` has one warning (`CameraRig.tsx`, `camera.near` assignment).
 - R3F logs a `THREE.Clock` deprecation warning.
 - No Open Graph image; `site.url` (canonical, `og:url`) is unset until the domain is known.
 - `email` and `whatsapp` are empty, so those buttons are hidden.

@@ -87,7 +87,7 @@ interface PosterShape {
 const SHAPES: PosterShape[] = [
   { left: 84, top: 20, size: 168, solid: ICO, ay: 0.5, ax: 0.4, opacity: 0.8, phone: { left: 86, top: 12, size: 108 } },
   { left: 92, top: 62, size: 108, solid: OCTA, ay: 0.7, ax: 0.5, opacity: 0.7, phone: { left: 94, top: 26, size: 68 } },
-  { left: 72, top: 84, size: 156, solid: 'torus', ay: 0, ax: 0, opacity: 0.55, phone: { left: 76, top: 93, size: 104 } },
+  { left: 72, top: 84, size: 156, solid: 'torus', ay: 0, ax: 0, opacity: 0.55, phone: { left: 84, top: 96.5, size: 72 } },
   { left: 10, top: 82, size: 112, solid: TETRA, ay: 0.4, ax: 0.6, opacity: 0.6, phone: { left: 16, top: 92, size: 92 } },
   { left: 56, top: 9, size: 236, solid: ICO, ay: 1.1, ax: 0.3, opacity: 0.3 },
   { left: 5, top: 16, size: 68, solid: OCTA, ay: 0.3, ax: 0.8, opacity: 0.8 },
