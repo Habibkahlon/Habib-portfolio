@@ -1,19 +1,20 @@
 import { content, getContactLinks } from '../content'
 import { AccentText } from './AccentText'
-import { Stage } from './Stage'
 
 const currentYear = new Date().getFullYear()
 
 export function Contact() {
-  const { ui, name, city } = content
+  const { ui, name, shortName, city } = content
   const { direct, profiles } = getContactLinks()
   const links = [...direct, ...profiles]
 
   return (
     <section id="contact" className="section" aria-labelledby="contact-title">
-      <header className="section__header" data-reveal>
-        <p className="label section__num">05</p>
-        <h2 id="contact-title" className="section__title">
+      <header className="section__header">
+        <p className="label section__num" data-reveal="subtitle">
+          05
+        </p>
+        <h2 id="contact-title" className="section__title" data-reveal="heading">
           <AccentText
             text={ui.headings.contact.text ?? ''}
             accent={ui.headings.contact.accent}
@@ -23,11 +24,11 @@ export function Contact() {
 
       <div className="contact-layout">
         <div className="contact-layout__copy">
-          <p className="contact__intro" data-reveal>
+          <p className="contact__intro" data-reveal="subtitle">
             {ui.contact.intro}
           </p>
 
-          <ul className="button-row" data-reveal>
+          <ul className="button-row" data-reveal="card">
             {links.map((link, i) => (
               <li key={link.key}>
                 <a
@@ -44,8 +45,14 @@ export function Contact() {
           </ul>
         </div>
 
-        {/* The small version of the 3D object settles here at the end. */}
-        <Stage name="contact" variant="solid" />
+        {/* Closing beat: the name returns as a small floating mark. The text
+            is a visual repeat only, so it is hidden from screen readers. */}
+        <div className="mark">
+          <p className="name-mark" aria-hidden="true">
+            <AccentText text={shortName} accent={shortName.split(' ')[0]} />
+          </p>
+          <div className="mark-canvas" data-slot="mark" aria-hidden="true" />
+        </div>
       </div>
 
       <footer className="footer">
