@@ -49,6 +49,19 @@ Title, meta description, Open Graph tags, favicon, canonical, sitemap for multi-
 5. Report real numbers: scores, bundle sizes, known issues. Do not claim a check passed unless you ran it.
 6. Deploy a Vercel preview and give the URL.
 
+## Security (applies to every client site, not just this one)
+Static first, then headers, then hygiene. The point is to have little to attack and to prove it before handover.
+
+- **Static by default.** Client sites are plain static output (HTML/CSS/JS built by Vite or Astro). No CMS, no WordPress, no server code, no database. Copy lives in `content.json`; changing it means a rebuild and redeploy. If a request needs a server, say so and propose it separately with its own security review.
+- **Security headers on every site**, set in `vercel.json` for all routes: `Content-Security-Policy` (start from `default-src 'self'`, no `unsafe-eval`, `frame-ancestors 'none'`, `object-src 'none'`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` denying camera, microphone and geolocation, and `Strict-Transport-Security` with a 1 year max-age. Loosen the CSP only for something proven necessary by testing the production build with zero console violations, and write each exception and its reason in `SECURITY.md`. Current exception on this site: `script-src blob:` and `worker-src blob:` for the 3D text worker (troika).
+- **No secrets in code or git.** No keys, tokens, passwords or `.env` files committed, and no secrets in client code (anything in the browser bundle is public). Scan the working tree and history before delivery. If a secret is ever committed, rotate it first, then clean up.
+- **Forms** go through a form service (for example Formspree or Web3Forms) with a honeypot field or similar spam protection. Form keys that are meant to be public are fine; anything private never goes in client code. No custom form backend on a static site.
+- **Dependencies are audited before delivery.** Run `npm audit` and note what is left and whether it ships to visitors (dev-only findings do not ship). Dependabot (`.github/dependabot.yml`, weekly, npm) stays on. Do not add packages without a reason.
+- **The client owns the accounts.** The client owns the domain registrar and hosting accounts, with MFA on. We work through delegated access only (team seat or invite), never the client's password. Remove our access at handover or when the retainer ends.
+- **Headers are scanned before handover.** Check the live response with `curl -I` and a header scanner (for example securityheaders.com), and record the result.
+- **Checklist items that do not apply to a static site**, so do not spend time on them or claim them: cookies and sessions (none are set), SQL injection and any database, CSRF, authentication and authorisation, file uploads, server-side validation. If a feature brings any of these back, it is no longer a static site and the rule above applies.
+- Pre-delivery checklist and the incident note live in `SECURITY.md`.
+
 ## Never
 Fake reviews, stock claims, tracking scripts, autoplay audio, scroll-jacking, content hidden behind an animation, copying a paid template, or committing secrets.
 
