@@ -33,7 +33,7 @@ no third-party origins, no `data:` images (tested and not needed).
 **Who to contact**
 
 - Site owner: Muhammad Habib Ashfaq. GitHub: https://github.com/Habibkahlon, LinkedIn: see `content.json`.
-- Direct phone/email for emergencies: **add here** (not in the repo yet; `contact.email` and `contact.whatsapp` in `content.json` are empty by design).
+- Email: habibkahlon@gmail.com (also the contact button on the site). No phone or WhatsApp is listed; `contact.whatsapp` in `content.json` is empty on purpose, so no WhatsApp button shows.
 - Hosting: Vercel (account `habibashfaq`, project `habib-portfolio`). Support: https://vercel.com/help
 - Client sites: add the client's technical contact and registrar here at handover.
 
