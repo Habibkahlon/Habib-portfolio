@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    groups:
+      # One PR for the three.js family so versions stay in step.
+      three:
+        patterns: ["three", "@react-three/*", "@types/three"]
+      dev-tools:
+        dependency-type: "development"
+        exclude-patterns: ["@types/three"]
