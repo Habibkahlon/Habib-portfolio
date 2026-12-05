@@ -1,7 +1,7 @@
 {
   "tier": "SHOWCASE",
   "site": {
-    "url": "",
+    "url": "https://habib-portfolio-pi.vercel.app",
     "title": "Muhammad Habib Ashfaq | Software engineering student in Islamabad",
     "description": "Portfolio of Muhammad Habib Ashfaq: C++ games, a neural network from scratch, and simple fast websites for small businesses. Open to freelance work."
   },
